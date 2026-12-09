@@ -36,3 +36,14 @@ CREATE TABLE project_data (key TEXT NOT NULL PRIMARY KEY, value TEXT NOT NULL);
 INSERT INTO project_data (key, value)
 VALUES ('schema_version', '2.1');
 
+-- One row per scan. Timestamps are Unix milliseconds (UTC).
+CREATE TABLE scans (
+    id INTEGER PRIMARY KEY,
+    started_at INTEGER NOT NULL CHECK (typeof(started_at) = 'integer'), 
+    completed_at INTEGER CHECK (typeof(completed_at) IN ('null', 'integer')),
+    status TEXT NOT NULL DEFAULT 'running'
+        CHECK (status IN ('running', 'complete', 'failed', 'interrupted')),
+    scope_snapshot_id TEXT NOT NULL,
+    CHECK (status <> 'running' OR completed_at IS NULL),
+    CHECK (status NOT IN ('complete', 'failed') OR completed_at IS NOT NULL)
+);
