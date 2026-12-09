@@ -58,4 +58,16 @@ def init_brain (project_name: str, force: bool = False) -> Path:
             "Use --force to overwrite"
         )
 
+    if db_path.exists() and force:
+        db_path.unlink()
+
+    # Create the new database and apply the schema
+    conn = get_connection(db_path)
+
+    with open(SCHEMA_PATH, 'r', encoding='utf-8') as f:
+        schema_sql = f.read()
+
+    conn.executescript(schema_sql)
+
+    
     return db_path
