@@ -29,3 +29,10 @@
 -- **** scan_relationships (scans to relationships)
 --
 -- *****************************************************
+
+-- Project metadata stored as key/value pairs.
+CREATE TABLE project_data (key TEXT NOT NULL PRIMARY KEY, value TEXT NOT NULL);
+
+INSERT INTO project_data (key, value)
+VALUES ('schema_version', '2.1');
+
