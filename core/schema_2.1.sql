@@ -47,3 +47,15 @@ CREATE TABLE scans (
     CHECK (status <> 'running' OR completed_at IS NULL),
     CHECK (status NOT IN ('complete', 'failed') OR completed_at IS NOT NULL)
 );
+
+-- Stable resolver identity for each configured DNS viewpoint.
+CREATE TABLE resolvers (
+    id INTEGER PRIMARY KEY,
+    viewpoint TEXT NOT NULL,
+    address TEXT NOT NULL,
+    port INTEGER NOT NULL DEFAULT 53
+        CHECK (typeof(port) = 'integer' AND port BETWEEN 1 AND 65535),
+    
+    UNIQUE (viewpoint, address, port)
+);
+
