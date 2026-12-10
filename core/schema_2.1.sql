@@ -59,3 +59,13 @@ CREATE TABLE resolvers (
     UNIQUE (viewpoint, address, port)
 );
 
+-- One inventory row per admitted DNS name.
+CREATE TABLE assets (
+    id INTEGER PRIMARY KEY,
+    asset_name TEXT NOT NULL UNIQUE
+        CHECK (
+            asset_name <> '' 
+            AND asset_name = lower(asset_name) 
+            AND substr(asset_name, -1) <> '.'
+        )
+);
