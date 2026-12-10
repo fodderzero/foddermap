@@ -69,3 +69,11 @@ CREATE TABLE assets (
             AND substr(asset_name, -1) <> '.'
         )
 );
+
+-- Admission and retirement history for each inventory asset.
+CREATE TABLE asset_inventory_events (
+    id INTEGER PRIMARY KEY,
+    asset_id INTEGER NOT NULL REFERENCES assets(id) ON DELETE RESTRICT,
+    event_type TEXT NOT NULL CHECK (event_type IN ('admitted', 'retired')),
+    occurred_at INTEGER NOT NULL CHECK (typeof(occurred_at) = 'integer')
+);
