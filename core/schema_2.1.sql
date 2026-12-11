@@ -77,3 +77,6 @@ CREATE TABLE asset_inventory_events (
     event_type TEXT NOT NULL CHECK (event_type IN ('admitted', 'retired')),
     occurred_at INTEGER NOT NULL CHECK (typeof(occurred_at) = 'integer')
 );
+
+CREATE INDEX idx_asset_inventory_events ON asset_inventory_events (asset_id);
+
